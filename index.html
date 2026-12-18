@@ -1,1 +1,143 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Website Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f5f7ff;font-family:Arial,sans-serif}
+header{padding:24px;background:#121a30;border-bottom:1px solid #263452}
+header h1{margin:0;color:#8b9cff;font-size:23px}
+header p{color:#9ba8c2;font-size:13px}
+main{padding:20px;max-width:1100px;margin:auto}
+h2{font-size:19px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.card{background:#151f36;border:1px solid #293957;border-radius:12px;padding:18px;margin-bottom:14px}
+.stat{font-size:25px;font-weight:bold;margin-top:10px}
+.muted{color:#9ba8c2;font-size:13px}
+input,button{padding:12px;border-radius:8px;border:1px solid #344461;font-size:14px}
+input{background:#0b1020;color:white;width:100%;margin:7px 0}
+button{background:#667cff;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.project{padding:12px 0;border-bottom:1px solid #293957}
+nav{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+nav button{background:#202c48}
+nav button.active{background:#667cff}
+footer{text-align:center;color:#75819a;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>✦ AI WEBSITE STUDIO</h1>
+<p>Your private website development workspace</p>
+</header>
+
+<main>
+<h2>Welcome to your Studio 👋</h2>
+<p class="muted">Plan, create and manage websites for your clients.</p>
+
+<div class="stats">
+<div class="card">Total Projects<div class="stat" id="total">0</div></div>
+<div class="card">Active Clients<div class="stat">0</div></div>
+<div class="card">Revenue<div class="stat">₱0</div></div>
+<div class="card">Pending Payments<div class="stat">₱0</div></div>
+</div>
+
+<nav>
+<button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+<button onclick="showTab('projects',this)">Projects</button>
+<button onclick="showTab('clients',this)">Clients</button>
+<button onclick="showTab('studio',this)">AI Design Studio</button>
+</nav>
+
+<section id="dashboard">
+<div class="card">
+<h2>🚀 Create a New Project</h2>
+<p class="muted">Start a website project for your client.</p>
+<input id="projectName" placeholder="Enter project or client name">
+<button onclick="addProject()">Create Project</button>
+</div>
+<div class="card">
+<h2>Recent Projects</h2>
+<div id="projectList" class="muted">No projects yet. Create your first one!</div>
+</div>
+</section>
+
+<section id="projects" hidden>
+<div class="card">
+<h2>My Projects</h2>
+<div id="allProjects"></div>
+</div>
+</section>
+
+<section id="clients" hidden>
+<div class="card">
+<h2>Client Management</h2>
+<p class="muted">Your client management workspace will be developed here.</p>
+</div>
+</section>
+
+<section id="studio" hidden>
+<div class="card">
+<h2>✨ AI Design Consultant</h2>
+<p class="muted">Our planned AI consultant will analyze layouts, colors, typography, spacing and mobile responsiveness.</p>
+<p>AI integration: Coming soon.</p>
+</div>
+<div class="card">
+<h2>Design Tools</h2>
+<p>Website Generator — Coming soon</p>
+<p>Visual Editor — Coming soon</p>
+<p>Code Editor — Coming soon</p>
+</div>
+</section>
+</main>
+
+<footer>AI WEBSITE STUDIO · YOUR CREATIVE WORKSPACE</footer>
+
+<script>
+let projects=JSON.parse(localStorage.getItem('studioProjects')||'[]');
+
+function render(){
+document.getElementById('total').textContent=projects.length;
+let html=projects.map((p,i)=>`
+<div class="project">🌐 ${escapeText(p)}
+<button onclick="deleteProject(${i})" style="float:right;background:#9c4050;padding:6px">Delete</button>
+</div>`).join('');
+document.getElementById('projectList').innerHTML=html||'No projects yet.';
+document.getElementById('allProjects').innerHTML=html||'No projects yet.';
+}
+
+function escapeText(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addProject(){
+let field=document.getElementById('projectName');
+let name=field.value.trim();
+if(!name)return alert('Enter a project name first.');
+projects.push(name);
+localStorage.setItem('studioProjects',JSON.stringify(projects));
+field.value='';
+render();
+}
+
+function deleteProject(i){
+projects.splice(i,1);
+localStorage.setItem('studioProjects',JSON.stringify(projects));
+render();
+}
+
+function showTab(tab,btn){
+document.querySelectorAll('main section').forEach(s=>s.hidden=true);
+document.getElementById(tab).hidden=false;
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+
+render();
+</script>
+</body>
+</html>
+
